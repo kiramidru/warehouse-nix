@@ -1,6 +1,6 @@
 { lib, pkgs, ... }:
 let
-  pname = "Blender";
+  pname = "blender";
   version = "5.1.2";
 
   deps = with pkgs; [
@@ -68,6 +68,10 @@ let
       patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" $out/libexec/blender/blender
       find $out/libexec/blender -name "python3*" -executable -exec \
         patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" {} \;
+
+      if [ -f $out/libexec/blender/blender.svg ]; then
+        install -D -m 644 $out/libexec/blender/blender.svg $out/share/icons/hicolor/scalable/apps/blender.svg
+      fi
 
       runHook postInstall
     '';

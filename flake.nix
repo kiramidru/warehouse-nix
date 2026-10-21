@@ -14,12 +14,29 @@
         "aarch64-linux"
       ];
 
-      perSystem = { pkgs, ... }: {
-        packages = {
-          helium-browser = pkgs.callPackage ./modules/helium-browser { };
+      perSystem =
+        { pkgs, ... }:
+        let
           blender = pkgs.callPackage ./modules/blender { };
-          agy = pkgs.callPackage ./modules/agy { };
+        in
+        {
+          packages = {
+            default = blender;
+            blender = blender;
+          };
+
+          apps = {
+            default = {
+              type = "app";
+              program = "${blender}/bin/blender";
+              meta.description = "3D creation suite";
+            };
+            blender = {
+              type = "app";
+              program = "${blender}/bin/blender";
+              meta.description = "3D creation suite";
+            };
+          };
         };
-      };
     };
 }
