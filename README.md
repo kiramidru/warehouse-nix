@@ -6,22 +6,23 @@ A collection of Nix packages and derivations.
 
 | Package | Description | System |
 |---------|-------------|--------|
-| `blender` (default) | [Blender](https://www.blender.org/) 3D creation suite (official prebuilt release wrapped with Wayland, X11, OpenGL, and Vulkan support) | `x86_64-linux` |
+| `blender` | [Blender](https://www.blender.org/) 3D creation suite (official prebuilt release wrapped with Wayland, X11, OpenGL, and Vulkan support) | `x86_64-linux` |
+| `ytm-rs` | [ytm-rs](https://github.com/grapedjuice/ytm-rs) native YouTube Music desktop client (official prebuilt release) | `x86_64-linux` |
 
 ## Usage
 
 ### Run a package directly
 
-Run Blender (default package):
-
 ```bash
-nix run github:kiramidru/warehouse-nix
+nix run github:kiramidru/warehouse-nix#blender
+nix run github:kiramidru/warehouse-nix#ytm-rs
 ```
 
 Or locally within this repository:
 
 ```bash
 nix run .#blender
+nix run .#ytm-rs
 ```
 
 ### Build a package

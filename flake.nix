@@ -11,31 +11,16 @@
     flake-parts.lib.mkFlake { inherit inputs; } {
       systems = [
         "x86_64-linux"
-        "aarch64-linux"
       ];
 
       perSystem =
-        { pkgs, ... }:
-        let
-          blender = pkgs.callPackage ./modules/blender { };
-        in
+        { pkgs, system, ... }:
         {
-          packages = {
-            default = blender;
-            blender = blender;
-          };
+          _module.args.pkgs = import inputs.nixpkgs { inherit system; };
 
-          apps = {
-            default = {
-              type = "app";
-              program = "${blender}/bin/blender";
-              meta.description = "3D creation suite";
-            };
-            blender = {
-              type = "app";
-              program = "${blender}/bin/blender";
-              meta.description = "3D creation suite";
-            };
+          packages = {
+            blender = pkgs.callPackage ./modules/blender { };
+            ytm-rs = pkgs.callPackage ./modules/ytm-rs { };
           };
         };
     };
